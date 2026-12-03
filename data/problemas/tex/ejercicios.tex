@@ -21,6 +21,7 @@
 \usetikzlibrary{arrows}
 \usetikzlibrary{arrows.meta}
 \usetikzlibrary{calc}
+\usetikzlibrary{intersections}
 \pgfplotsset{compat=newest}
 \usetikzlibrary{patterns}
 
@@ -201,6 +202,80 @@ calor específico del hielo $= 0,5\text{ kcal/kg}\,^{\circ}\text{C}$\textbf{)}
     \draw (1,2) node [above left] {$a$};
     \draw (5,2) node [above right] {$b$};
     \draw (5,1) node [below right] {$c$};
+    \end{axis}
+  \end{tikzpicture}
+  \end{center}
+  \end{minipage}
+  \end{center}
+
+
+\item \textbf{termodinamica-preg-002:} Comparar calores en dos trayectorias entre mismos estados con mismo volumen. \par\medskip
+
+  \begin{center}
+  \begin{minipage}{0.60\linewidth}
+  \textbf{Pregunta:} Las figuras muestran dos trayectorias posibles para un gas ideal entre los estados $1$ y $2$. El volumen del gas es el mismo en dichos estados. Se puede asumir que el gas siempre absorbe calor a lo largo de cada trayectoria. ¿En cuál de las dos trayectorias el gas absorbe más calor?
+
+  \begin{center}
+  \begin{tikzpicture}[scale=1]
+    \begin{axis}[
+      name=firstaxis,
+      title={Trayectoria A},
+      width=0.38\linewidth,
+      height=0.30\linewidth,
+      scale only axis,
+      axis x line=bottom,
+      axis y line=left,
+      xmin=0, xmax=2,
+      ymin=0, ymax=3, 
+      xlabel={volumen},
+      ylabel={presión},
+      xtick=\empty,
+      % xticklabels={},
+      ytick=\empty,
+      % yticklabels={}
+      ]
+
+		\draw [red, name path=curve] plot [smooth, tension=1] coordinates {(1,0.5) (1.25,1) (1,2.5)};
+    \path [name path=arrow start] (0,1.35) -- (2,1.35);
+    \path [name path=arrow end] (0,1.5) -- (2,1.5);
+    \path [name intersections={of=curve and arrow start, by=arrow start}];
+    \path [name intersections={of=curve and arrow end, by=arrow end}];
+    \draw [red, -{Stealth}] (arrow start) -- (arrow end);
+    \filldraw(1,0.5)circle(2pt);
+    \filldraw(1,2.5)circle(2pt);
+    \draw (1,0.5) node [left] {$1$};
+    \draw (1,2.5) node [left] {$2$};
+    
+
+    \end{axis}
+    \begin{axis}[
+      at={(firstaxis.east)},
+      anchor=west,
+      xshift=1cm,
+      title={Trayectoria B},
+      width=0.38\linewidth,
+      height=0.30\linewidth,
+      scale only axis,
+      axis x line=bottom,
+      axis y line=left,
+      xmin=0, xmax=2,
+      ymin=0, ymax=3,
+      xlabel={volumen},
+      ylabel={presión},
+      xtick=\empty,
+      ytick=\empty
+      ]
+		\draw [red, name path=curve] plot [smooth, tension=1] coordinates {(1,0.5) (0.75,2) (1,2.5)};
+    \path [name path=arrow start] (0,1.35) -- (2,1.35);
+    \path [name path=arrow end] (0,1.5) -- (2,1.5);
+    \path [name intersections={of=curve and arrow start, by=arrow start}];
+    \path [name intersections={of=curve and arrow end, by=arrow end}];
+    \draw [red, -{Stealth}] (arrow start) -- (arrow end);
+    \filldraw(1,0.5)circle(2pt);
+    \filldraw(1,2.5)circle(2pt);
+    \draw (1,0.5) node [right] {$1$};
+    \draw (1,2.5) node [right] {$2$};
+
     \end{axis}
   \end{tikzpicture}
   \end{center}
