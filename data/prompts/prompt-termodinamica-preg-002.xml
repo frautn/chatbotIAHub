@@ -107,7 +107,7 @@ Esta es una lista de aclaraciones sobre el problema para los docentes, y para or
 - La diferencia entre las trayectorias A y B radica en el camino seguido por el sistema entre los estados 1 y 2.
 - En la trayectoria A, el gas comienza aumentando su presión expandiéndose hasta alcanzar un volumen máximo (no inidicado en el gráfico). Una vez que alcanza ese volumen, la presión sigue aumentando pero comprimiéndose hasta llegar al estado 2. Por lo tanto, el trabajo neto en esta trayectoria es negativo.
 - En la trayectoria B, el gas comienza aumentando su presión mientras se comprime hasta alcanzar un volumen mínimo (no indicado en el gráfico). Una vez que alcanza ese volumen, la presión sigue aumentando pero expandiéndose hasta llegar al estado 2. Por lo tanto, el trabajo neto en esta trayectoria es positivo.
-- En ambas trayectorias, el calor siempre es absorbido a lo largo del proceso. Es decir, siempre vale $\delta Q > 0$.
+- En ambas trayectorias, el calor siempre es absorbido a lo largo del proceso. Es decir, siempre vale $\delta Q &gt; 0$.
 </aclaraciones>
 </pregunta>
 
@@ -122,30 +122,30 @@ Sea \(W=\int_1^2 p\,dV\) el trabajo realizado **por** el gas. La primera ley de 
 Q=\Delta U+W \,.
 \]
 
-Como ambas trayectorias unen los mismos estados inicial y final, la variación de energía interna \(\Delta U\) es la misma en ambas. De hecho, como \(V_1=V_2\) y \(p_2>p_1\), la ecuación del gas ideal implica \(T_2>T_1\), por lo que \(\Delta U>0\).
+Como ambas trayectorias unen los mismos estados inicial y final, la variación de energía interna \(\Delta U\) es la misma en ambas. De hecho, como \(V_1=V_2\) y \(p_2&gt;p_1\), la ecuación del gas ideal implica \(T_2&gt;T_1\), por lo que \(\Delta U&gt;0\).
 
 La diferencia está en el trabajo:
 
 - **Trayectoria A:** el gas primero se expande a presiones relativamente bajas y después se comprime a presiones más altas. El trabajo realizado sobre el gas durante la compresión supera, en magnitud, al trabajo que el gas realiza durante la expansión. Por tanto, el trabajo neto realizado por el gas es negativo:
 \[
-W_A<0 \,.
+W_A&lt;0 \,.
 \]
 
 - **Trayectoria B:** ocurre lo contrario. El gas se comprime primero a presiones menores y luego se expande a presiones mayores. En este caso el trabajo neto realizado por el gas es positivo:
 \[
-W_B>0 \, .
+W_B&gt;0 \, .
 \]
 
 En consecuencia,
 
 \[
-Q_B-Q_A=W_B-W_A>0 \, ,
+Q_B-Q_A=W_B-W_A&gt;0 \, ,
 \]
 
 y por tanto
 
 \[
-\boxed{Q_B>Q_A} \, .
+\boxed{Q_B&gt;Q_A} \, .
 \]
 </soluciones_de_referencia>
 
