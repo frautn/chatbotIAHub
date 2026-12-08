@@ -89,6 +89,31 @@
 \end{center}
 
 
+\item \textbf{potencial-preg-001 :} Comparación de potencial eléctrico de dos cargas en dos posiciones. \par\medskip
+
+\begin{center}
+\begin{minipage}{0.60\linewidth}    
+\textbf{Pregunta:} Las partículas de la figura tiene cargas eléctricas $q_1 = Q$ y $q_2 = -Q$, siendo $Q>0$. El punto $a$ es el punto medio entre ambas cargas, y el punto $b$ se ubica a la misma distancia que $a$ de la partícula ubicada a la derecha. ¿En qué posición, $a$ o $b$, el potencial eléctrico es mayor?
+\begin{center}
+  \begin{tikzpicture}[scale=0.8]
+    %Axis
+    \draw[dotted] (-4,0) -- (4,0);
+    % \draw[-Latex] (0,-1) -- (0,5) node [left, pos=1.05] {$y$};
+    \fill [black](2.5,0) circle(3pt) node[above] {$q_2$};
+    \fill [black](-2.5,0) circle(3pt) node[above] {$q_1$};
+    \draw[dotted] (2.5,2.5) arc
+      [
+          start angle=90,
+          end angle=180,
+          x radius=2.5cm,
+          y radius =2.5cm
+      ] ;
+    \draw [black](2.5,2.5) circle(3pt) node[above] {$b$};
+    \draw [black](0,0) circle(3pt) node[below] {$a$};
+  \end{tikzpicture}
+\end{center}
+\end{minipage}
+\end{center}
 
 
 \item \textbf{calorimetria-002 :} Aceite y hielo, buscar masa del aceite. \par\medskip
