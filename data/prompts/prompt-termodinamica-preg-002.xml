@@ -107,7 +107,7 @@ Esta es una lista de aclaraciones sobre el problema para los docentes, y para or
 - La diferencia entre las trayectorias A y B radica en el camino seguido por el sistema entre los estados 1 y 2.
 - En la trayectoria A, el gas comienza aumentando su presión expandiéndose hasta alcanzar un volumen máximo (no inidicado en el gráfico). Una vez que alcanza ese volumen, la presión sigue aumentando pero comprimiéndose hasta llegar al estado 2. Por lo tanto, el trabajo neto en esta trayectoria es negativo.
 - En la trayectoria B, el gas comienza aumentando su presión mientras se comprime hasta alcanzar un volumen mínimo (no indicado en el gráfico). Una vez que alcanza ese volumen, la presión sigue aumentando pero expandiéndose hasta llegar al estado 2. Por lo tanto, el trabajo neto en esta trayectoria es positivo.
-- En ambas trayectorias, el gas siempre es absorbido a lo largo del proceso. Es decir, siempre vale $\delta Q > 0$.
+- En ambas trayectorias, el calor siempre es absorbido a lo largo del proceso. Es decir, siempre vale $\delta Q > 0$.
 </aclaraciones>
 </pregunta>
 
@@ -169,6 +169,34 @@ y por tanto
     <item id="2">
       <puntaje>10</puntaje>
       <criterio>Escribe una ecuación para el primer principio de la termodinámica, como por ejemplo, $Q = \Delta U + W$ o $\Delta U = Q - W$.</criterio>
+    </item>
+    <item id="3">
+      <puntaje>10</puntaje>
+      <criterio>Menciona que el volumen del gas es el mismo en los estados 1 y 2.</criterio>
+    </item>
+    <item id="4">
+      <puntaje>10</puntaje>
+      <criterio>Reconoce que ambas trayectorias conectan los mismos estados inicial y final y, por ser la energía interna una función de estado, la variación de energía interna es igual en ambas.</criterio>
+    </item>
+    <item id="5">
+      <puntaje>10</puntaje>
+      <criterio>Interpreta el trabajo realizado por el gas como $W=\int p\,dV$ o como el área con signo bajo la trayectoria en el diagrama presión-volumen, con una convención de signos coherente.</criterio>
+    </item>
+    <item id="6">
+      <puntaje>10</puntaje>
+      <criterio>Establece que en la trayectoria A el trabajo neto realizado por el gas es negativo y lo justifica indicando que la expansión ocurre a presiones relativamente menores que la compresión.</criterio>
+    </item>
+    <item id="7">
+      <puntaje>10</puntaje>
+      <criterio>Establece que en la trayectoria B el trabajo neto realizado por el gas es positivo y lo justifica indicando que la expansión ocurre a presiones relativamente mayores que la compresión.</criterio>
+    </item>
+    <item id="8">
+      <puntaje>10</puntaje>
+      <criterio>Usa la primera ley y la igualdad de las variaciones de energía interna para deducir que la trayectoria con mayor trabajo neto también tiene mayor calor absorbido.</criterio>
+    </item>
+    <item id="9">
+      <puntaje>25</puntaje>
+      <criterio>Responde explícitamente que el gas absorbe más calor en la trayectoria B.</criterio>
     </item>
 
   </lista_criterios>
