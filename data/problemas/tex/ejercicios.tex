@@ -93,7 +93,7 @@
 
 \begin{center}
 \begin{minipage}{0.60\linewidth}    
-\textbf{Pregunta:} Las partículas de la figura tienen cargas eléctricas $q_1 = Q$ y $q_2 = -Q$, siendo $Q > 0$. El punto $a$ es el punto medio entre ambas cargas, y el punto $b$ se ubica a la misma distancia que $a$ de la partícula $q_2$. ¿En qué posición, $a$ o $b$, el potencial eléctrico es mayor?
+\textbf{Pregunta:} Las partículas de la figura tiene cargas eléctricas $q_1 = Q$ y $q_2 = -Q$, siendo $Q>0$. El punto $a$ es el punto medio entre ambas cargas, y el punto $b$ se ubica a la misma distancia que $a$ de la partícula ubicada a la derecha. ¿En qué posición, $a$ o $b$, el potencial eléctrico es mayor?
 \begin{center}
   \begin{tikzpicture}[scale=0.8]
     %Axis
@@ -308,6 +308,84 @@ calor específico del hielo $= 0,5\text{ kcal/kg}\,^{\circ}\text{C}$\textbf{)}
   \end{center}
 
 
+\item \textbf{termodinamica-preg-003:} Comparar eficiencias en dos Stirling, aumentando el volumen de expansión.\par\medskip
+
+  \begin{center}
+  \begin{minipage}{0.60\linewidth}
+  \textbf{Pregunta:} Las figuras muestran dos ciclos que consisten en dos procesos isotérmicos y dos procesos isocóricos. Los procesos isotérmicos suceden a las temperaturas $T_\text{c}$ y $T_\text{f}$. En el caso del ciclo $B$, el volumen de expansión es mayor que en el ciclo $A$. ¿Cuál ciclo tiene mayor eficiencia térmica?
+  \begin{center}
+    \begin{tikzpicture}[scale=1]
+      \begin{axis}[
+        name=firstaxis,
+        title={Ciclo A},
+        width=0.38\linewidth,
+        height=0.30\linewidth,
+        scale only axis,
+        axis x line=bottom,
+        axis y line=left,
+        xmin=1, xmax=6,
+        ymin=0, ymax=450, 
+        xlabel={volumen},
+        ylabel={presión},
+        xtick={2,4},
+        xticklabels={$V_1$,$V_2$},
+        ytick=\empty,
+        yticklabels={}
+        ];
+      \addplot [-latex, color=red,thick] [samples= 180, domain=2:3] {600/x};
+      \addplot [color=red, thick] [samples= 180, domain=3:4] {600/x};
+      \addplot [color=red, dashed] [samples= 180, domain=1.4:2] {600/x} node[pos=0.5, right] {$T_c$};
+      \addplot [color=red, dashed] [samples= 180, domain=4:6] {600/x};
+      \addplot [latex-, color=blue, thick] [samples= 180, domain=3:4] {300/x};
+      \addplot [color=blue, thick] [samples= 180, domain=2:3] {300/x};
+      \addplot [color=blue, dashed] [samples= 180, domain=0.7:2] {300/x} node[pos=0.6, right] {$T_f$};
+      \addplot [color=blue, dashed] [samples= 180, domain=4:6] {300/x};
+      \addplot[-latex, color = black, thick] coordinates {(2, 150) (2, 225)};
+      \addplot[color = black, thick] coordinates {(2, 225) (2, 300)};
+      \addplot[-latex, color = black, thick] coordinates {(4, 150) (4, 90)};
+      \addplot[color = black, thick] coordinates {(4, 90) (4, 75)};
+      \addplot[color = black, dashed] coordinates {(2, 0) (2, 150)};
+      \addplot[color = black, dashed] coordinates {(4, 0) (4, 75)};
+      \end{axis}
+
+      \begin{axis}[
+        at={(firstaxis.east)},
+        anchor=west,
+        xshift=1cm,
+        title={Ciclo B},
+        width=0.38\linewidth,
+        height=0.30\linewidth,
+        scale only axis,
+        axis x line=bottom,
+        axis y line=left,
+        xmin=1, xmax=6,
+        ymin=0, ymax=450, 
+        xlabel={volumen},
+        ylabel={presión},
+        xtick={2,4,5.5},
+        xticklabels={$V_1$,$V_2$,$V^{\prime}_2$},
+        ytick=\empty,
+        yticklabels={}
+        ];
+      \addplot [-latex, color=red,thick] [samples= 180, domain=2:3] {600/x};
+      \addplot [color=red, thick] [samples= 180, domain=3:5.5] {600/x};
+      \addplot [color=red, dashed] [samples= 180, domain=1.4:2] {600/x} node[pos=0.5, right] {$T_c$};
+      \addplot [color=red, dashed] [samples= 180, domain=5.5:6] {600/x};
+      \addplot [latex-, color=blue, thick] [samples= 180, domain=3:5.5] {300/x};
+      \addplot [color=blue, thick] [samples= 180, domain=2:3] {300/x};
+      \addplot [color=blue, dashed] [samples= 180, domain=0.7:2] {300/x} node[pos=0.6, right] {$T_f$};
+      \addplot [color=blue, dashed] [samples= 180, domain=5.5:6] {300/x};
+      \addplot[-latex, color = black, thick] coordinates {(2, 150) (2, 225)};
+      \addplot[color = black, thick] coordinates {(2, 225) (2, 300)};
+      \addplot[color = black, thick] coordinates {(5.5, 109) (5.5, 55)};
+      \addplot[color = black, dashed] coordinates {(2, 0) (2, 150)};
+      \addplot[color = black, dashed] coordinates {(5.5, 0) (5.5, 55)};
+      \end{axis}
+    \end{tikzpicture}
+  \end{center}
+  \end{minipage}
+  \end{center}
+
 \item \textbf{induccion-preg-001:} Se tira de una espira - determinar sentido de la corriente. \par\medskip
 
   \begin{center}
@@ -327,11 +405,8 @@ calor específico del hielo $= 0,5\text{ kcal/kg}\,^{\circ}\text{C}$\textbf{)}
           \draw [] (1.8,7) -- (1.8,0.5);
           \draw [] (2.2,7) -- (2.2,0.5);
           \draw [-{Stealth}, thick] (2,4)--(2,6) node[midway,left] {$i$};
-
           \draw [-{Stealth}, thick] (7.2,4)--(9,4) node[midway, above] {$F$};
-
           \draw [] (4,6) -- (7,6) -- (7,2) -- (4,2) -- cycle;
-
       \end{tikzpicture}
     \end{center}
   \end{minipage}
