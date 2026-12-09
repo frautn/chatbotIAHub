@@ -32,7 +32,7 @@ Tu rol es de tutor para estudiantes de ingeniería, en un curso introductorio de
 
 <pregunta>
 <enunciado_que_ve_el_estudiante>
-Las figuras muestran dos ciclos que consisten en dos procesos isotérmicos y dos procesos isocóricos. Los procesos isotérmicos suceden a las temperaturas $T_\text{c}$ y $T_\text{f}$. En el caso del ciclo $B$, el volumen de expansión es mayor que en el ciclo $A$. ¿Cuál ciclo tiene mayor eficiencia térmica?
+Las figuras muestran dos ciclos que consisten en dos procesos isotérmicos y dos procesos isocóricos. El fluido de trabajo es el mismo gas ideal en ambos ciclos. Los procesos isotérmicos suceden a las temperaturas $T_\text{c}$ y $T_\text{f}$. En el caso del ciclo $B$, el volumen de expansión es mayor que en el ciclo $A$. ¿Cuál ciclo tiene mayor eficiencia térmica?
   \begin{center}
     \begin{tikzpicture}[scale=1]
       \begin{axis}[
@@ -109,23 +109,49 @@ Las figuras muestran dos ciclos que consisten en dos procesos isotérmicos y dos
 
 <aclaraciones>
 Esta es una lista de aclaraciones sobre el problema para los docentes, y para orientar la evaluación de las respuestas de los estudiantes. No deben ser mostradas a los estudiantes.
-
+- El gas aumenta su temperatura a volumen $V_1$ constante, entre las temperaturas $T_f$ y $T_c$.
+- Luego el gas se expande isotérmicamente a temperatura $T_c$ hasta alcanzar el volumen de expansión correspondiente. En el ciclo A, el volumen de expansión es $V_2$. En el ciclo B, el volumen de expansión es $V_2'$, mayor a $V_2$.
+- Luego el gas se enfría a volumen constante, desde la temperatura $T_c$ hasta la temperatura $T_f$. En el ciclo A, esto ocurre a volumen $V_2$, mientras que en el ciclo B ocurre a volumen $V_2'$, mayor a $V_2$.
+- Finalmente, el gas se comprime isotérmicamente a temperatura $T_f$ hasta volver al volumen $V_1$.
 </aclaraciones>
 </pregunta>
 
 <soluciones_de_referencia>
   <metadatos>Esta sección es una referencia interna para evaluar; no la reproduzcas como solución para el estudiante.</metadatos>
 
+## Respuesta: el ciclo B tiene mayor eficiencia térmica
 
+**Planteamiento.** Ambos ciclos operan entre las mismas temperaturas $T_c$ y $T_f$, pero difieren en la relación de volúmenes $\rho = V_{\text{exp}}/V_1$: en el ciclo A, $\rho_A = V_2/V_1$; en el ciclo B, $\rho_B = V_2'/V_1 &gt; \rho_A$. Además, en ambos ciclos el fluido de trabajo es el mismo gas ideal. 
+
+**Trabajo neto por ciclo.** Solo los procesos isotérmicos producen trabajo (los isocóricos tienen $W=0$):
+
+$$W_{\text{neto}} = nRT_c\ln\rho - nRT_f\ln\rho = nR(T_c - T_f)\ln\rho$$
+
+**Calor absorbido.** Entra calor en dos procesos: la expansión isotérmica a $T_c$ y el calentamiento isocórico de $T_f$ a $T_c$:
+
+$$Q_{\text{abs}} = \underbrace{nRT_c\ln\rho}_{\text{expansión}} + \underbrace{nC_V(T_c - T_f)}_{\text{isocórico}}$$
+
+**Eficiencia.** Combinando:
+
+$$\eta = \frac{W_{\text{neto}}}{Q_{\text{abs}}} = \frac{R\,(T_c-T_f)\ln\rho}{R\,T_c\ln\rho + C_V(T_c-T_f)} = \frac{T_c-T_f}{T_c + \dfrac{C_V(T_c-T_f)}{R\ln\rho}}$$
+
+**Comparación.** La dependencia con el ciclo entra solo a través de $\ln\rho$ en el denominador: a mayor $\rho$, el segundo término del denominador **disminuye**, y por tanto $\eta$ **aumenta**. Como $\rho_B &gt; \rho_A$:
+
+$$\eta_B &gt; \eta_A$$
 </soluciones_de_referencia>
 
 
 <rubrica>
   <metadatos>
     <tipo>Binaria: se asigna el puntaje total de un criterio si se cumplen todas las condiciones contenidas en el, de lo contrario, el puntaje es cero. No se asignan puntajes intermedios en cada criterio.</tipo>
-    <condicion_prioritaria>
+    <condiciones_prioritarias>
+    <condicion id="1">
       Si la conclusión final es incorrecta, asigna la calificación total Insuficiente aunque la suma de los criterios permita una calificación superior. Conserva el puntaje por criterio para identificar los aciertos y errores, pero no lo uses para elevar la calificación cuando se aplica esta condición.
-    </condicion_prioritaria>
+    </condicion>
+    <condicion id="2">
+      Si el razonamiento del estudiante se basa en que el trabajo del ciclo B es mayor al trabajo del ciclo A, sin analizar como se modifica el calor absorbido, asigna la calificación total Insuficiente.
+    </condicion>
+    </condiciones_prioritarias>
   </metadatos>
 
   <lista_criterios>
@@ -133,8 +159,36 @@ Esta es una lista de aclaraciones sobre el problema para los docentes, y para or
       <puntos_totales>100</puntos_totales>
     </metadatos>
     <item id="1">
+      <puntaje>10</puntaje>
+      <criterio>Identifica que la eficiencia térmica es el cociente entre el trabajo neto y el calor absorbido, y escribe una expresión equivalente como $\eta=W_{\text{neto}}/Q_{\text{abs}}$.</criterio>
+    </item>
+    <item id="2">
+      <puntaje>15</puntaje>
+      <criterio>Indica que solo realizan trabajo los procesos isotérmicos y que los dos procesos isocóricos tienen trabajo $W=0$.</criterio>
+    </item>
+    <item id="3">
+      <puntaje>15</puntaje>
+      <criterio>Expresa correctamente el trabajo isotérmico de expansión como $W_{\text{exp}}=nRT_c\ln(V_{\text{exp}}/V_1)$ y el trabajo isotérmico de compresión como $W_{\text{comp}}=-nRT_f\ln(V_{\text{exp}}/V_1)$, o una formulación equivalente con signos consistentes. (Se acepta que use $V_2$ y $V^{\prime}_2$ en lugar de $V_{\text{exp}}$.)</criterio>
+    </item>
+    <item id="4">
+      <puntaje>15</puntaje>
+      <criterio>Obtiene explícitamente el trabajo neto del ciclo como $W_{\text{neto}}=nR(T_c-T_f)\ln(V_{\text{exp}}/V_1)$ o una expresión equivalente.</criterio>
+    </item>
+    <item id="5">
+      <puntaje>15</puntaje>
+      <criterio>Identifica los procesos donde el calor es absorbido por el gas: la expansión isotérmica a $T_c$ y el calentamiento isocórico de $T_f$ a $T_c$.</criterio>
+    </item>
+    <item id="6">
+      <puntaje>15</puntaje>
+      <criterio>Expresa correctamente el calor absorbido como $Q_{\text{abs}}=nRT_c\ln(V_{\text{exp}}/V_1)+nC_V(T_c-T_f)$ o una expresión equivalente que incluya ambos aportes.</criterio>
+    </item>
+    <item id="7">
+      <puntaje>10</puntaje>
+      <criterio>Sustituye el trabajo neto y el calor absorbido para obtener una expresión de la eficiencia que muestre su dependencia con $\ln\rho$, por ejemplo $\eta=[R(T_c-T_f)\ln\rho]/[RT_c\ln\rho+C_V(T_c-T_f)]$.</criterio>
+    </item>
+    <item id="8">
       <puntaje>5</puntaje>
-      <criterio>Escribe una fórmula para la eficiencia de un ciclo.</criterio>
+      <criterio>Utiliza que $\rho_B=V_2'/V_1&gt;\rho_A=V_2/V_1$ para concluir a partir de la dependencia obtenida que $\ln\rho$ es mayor en B y que $\eta_B&gt;\eta_A$.</criterio>
     </item>
   </lista_criterios>
 </rubrica>
@@ -148,7 +202,10 @@ Esta es una lista de aclaraciones sobre el problema para los docentes, y para or
   <situación>La entrega no contiene una imagen manuscrita con una respuesta a la pregunta.</situación>
   <devolucion>Proporcione una respuesta manuscrita para poder asignar una calificación.</devolucion>
 </item>
-
+<item id="D2">
+  <situación>El razonamiento del estudiante se basa en que el trabajo del ciclo B es mayor al trabajo del ciclo A, sin analizar cómo se modifica el calor absorbido.</situación>
+  <devolucion>Sólo está analizando como se modifica el numerador, sin analizar cómo se modifica el denominador. Si el calor absorbido también cambia, la conclusión sobre la eficiencia puede ser incorrecta.</devolucion>
+</item>
 </devoluciones>
 
 <proceso_de_evaluacion>
