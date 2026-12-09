@@ -425,39 +425,35 @@ calor específico del hielo $= 0,5\text{ kcal/kg}\,^{\circ}\text{C}$\textbf{)}
 
   \begin{center}
   \begin{minipage}{0.60\linewidth}
-  \textbf{Pregunta:}
-  \begin{tikzpicture}[x=1cm,y=1cm, thick]
+  \textbf{Pregunta:} La figura muestra una espira cuadrada, de lado $l$, con una resistencia eléctrica $R$, que se mueve con velocidad $v$ constante. En cierto instante ingresa en una región donde existe un campo magnético uniforme y constante en el tiempo, perpendicular a la superficie de la espira. Considere que la velocidad de la espira permanece constante mientras atraviesa la región de ancho $2l$. Realice un gráfico cualitativo de la corriente inducida en la espira en función del tiempo. Indique el sentido de la corriente (horario o antihorario mirando a la espira como se muestra en la figura).
 
+  \begin{center}
+  \begin{tikzpicture}[x=1cm,y=1cm, thick]
   % Square loop
   \draw[line width=1.2pt] (-3.6,-0.95) rectangle (-2.25,0.40);
-
-  % Dimensions beside the square
-  \node at (-3.75,0.78) {\Large $l$};
-  \node at (-4.18,-0.28) {\Large $l$};
-
   % Motion arrow
   \draw[-{Stealth[length=7pt,width=5pt]}, line width=1.1pt]
-    (-2.20,-0.28) -- (-1.58,-0.28);
-
-  % Region boundaries
-  \draw[dashed,line width=1.0pt] (0,1.65) -- (0,-1.65);
-  \draw[dashed,line width=1.0pt] (3.35,1.65) -- (3.35,-1.65);
+    (-2.20,-0.28) -- (-1.4,-0.28) node[pos=0.5, above] {$v$};
 
   % Dimension for the width of the region
-  \draw[line width=1.0pt] (0,1.65) -- (3.35,1.65);
-  \draw[line width=1.0pt] (0,1.55) -- (0,1.75);
-  \draw[line width=1.0pt] (3.35,1.55) -- (3.35,1.75);
-  \node at (1.675,1.92) {\Large $2l$};
+  \draw[line width=1.0pt] (0,1.85) -- (3.35,1.85);
+  \draw[line width=1.0pt] (0,1.75) -- (0,1.95);
+  \draw[line width=1.0pt] (3.35,1.75) -- (3.35,1.95);
+  \node at (1.675,2.12) {$2l$};
 
   % Magnetic-field symbols (into the page)
   \foreach \x in {0.55,1.675,2.80} {
-    \foreach \y in {1.08,0.23,-0.62} {
-      \node[circle,draw,inner sep=0.9pt,line width=1.0pt] at (\x,\y)
-        {\scalebox{1.5}{$\otimes$}};
+    \foreach \y in {1.08,0.23,-0.62,-1.47} {
+      % \node[circle,draw,inner sep=0.9pt,line width=1.0pt] at (\x,\y)
+      % {\scalebox{1.5}{$\otimes$}};
+      \node[] at (\x,\y) {\scalebox{1.5}{$\otimes$}};
     }
   }
-
+  % Region boundaries
+  \draw[dashed] (3.35,1.6) -- (3.35,-1.95);
+  \draw[dashed] (0,1.6) -- (0,-1.95);
   \end{tikzpicture}
+  \end{center}
   \end{minipage}
   \end{center}
 
