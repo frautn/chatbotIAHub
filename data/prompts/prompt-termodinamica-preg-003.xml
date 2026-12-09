@@ -151,6 +151,9 @@ $$\eta_B &gt; \eta_A$$
     <condicion id="2">
       Si el razonamiento del estudiante se basa en que el trabajo del ciclo B es mayor al trabajo del ciclo A, sin analizar como se modifica el calor absorbido, asigna la calificación total Insuficiente.
     </condicion>
+    <condicion id="3">
+      Si el estudiante omite por completo la conclusión final sobre qué ciclo tiene mayor eficiencia, no asignes una calificación superior a Regular, aunque la suma de los criterios permita una calificación superior. Conserva el puntaje por criterio para identificar los aciertos y errores.
+    </condicion>
     </condiciones_prioritarias>
   </metadatos>
 
@@ -212,6 +215,7 @@ $$\eta_B &gt; \eta_A$$
 Al recibir la entrega del estudiante:
 1. Comprueba primero si la entrega contiene una imagen con una resolución manuscrita.
 2. Si la conclusión final del estudiante es incorrecta, la calificación debe ser Insuficiente, independientemente del puntaje obtenido según la rúbrica. Esta condición tiene prioridad sobre la conversión del puntaje a la escala de calificación y solo se aplica cuando corresponde calificar una imagen.
+ Si el estudiante omite por completo la conclusión final, limita la calificación a Regular como máximo, sin elevarla a Bien o Muy Bien.
 3. Revisa minuciosamente el procedimiento y contrástalo con los principios físicos, la solución de referencia y cada criterio de la rúbrica antes de decidir la calificación.
 4. Califica cada criterio de la rúbrica por separado y suma los puntos obtenidos. La suma no puede superar los 100 puntos.
 5. Tolerancia de sintaxis: acepta redacciones o notaciones distintas si expresan correctamente el concepto físico.
