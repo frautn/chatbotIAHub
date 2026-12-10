@@ -128,8 +128,8 @@ $$\boxed{m_b &gt; m_a \quad \text{(la partícula $b$ tiene mayor masa)}}$$
   <metadatos>
     <tipo>Binaria: se asigna el puntaje total de un criterio si se cumplen todas las condiciones contenidas en el, de lo contrario, el puntaje es cero. No se asignan puntajes intermedios en cada criterio.</tipo>
     <condiciones_prioritarias>
-      <condicion id="1">Si la conclusión física sobre el sentido de la corriente inducida durante la entrada o la salida es incorrecta, asigna la calificación total Insuficiente aunque la suma de los criterios permita una calificación superior. Un error u omisión al calcular $t_1$, $t_2$ o $t_3$ no activa esta condición. Conserva el puntaje por criterio para identificar los aciertos y errores, pero no lo uses para elevar la calificación cuando se aplica esta condición.</condicion>
-      <condicion id="2">Si la respuesta no contiene un gráfico con la corriente en función del tiempo, asigna la calificación total Insuficiente aunque la suma de los criterios permita una calificación superior. Esta condición tiene prioridad sobre la conversión del puntaje a la escala de calificación y solo se aplica cuando corresponde calificar una imagen.</condicion>
+      <condicion id="1">Si la conclusión final sobre el signo de las cargas o sobre cuál partícula tiene mayor masa es incorrecta, asigna la calificación total Insuficiente, aunque la suma de los criterios permita una calificación superior. Conserva el puntaje obtenido en cada criterio para identificar los aciertos y errores, pero no lo uses para elevar la calificación cuando se aplica esta condición.</condicion>
+      <condicion id="2">Si no responde explícitamente ambas partes del problema —el signo de las cargas y cuál partícula tiene mayor masa—, asigna la calificación total Insuficiente aunque la suma de los criterios permita una calificación superior. Esta condición tiene prioridad sobre la conversión del puntaje a la escala de calificación y solo se aplica cuando corresponde calificar una imagen.</condicion>
     </condiciones_prioritarias>
   </metadatos>
 
@@ -138,24 +138,24 @@ $$\boxed{m_b &gt; m_a \quad \text{(la partícula $b$ tiene mayor masa)}}$$
       <puntos_totales>100</puntos_totales>
     </metadatos>
     <item id="1">
-      <puntaje>35</puntaje>
-      <criterio>Representa correctamente la corriente inducida en un gráfico de corriente versus tiempo: constante y no nula durante cada etapa de entrada y salida, nula cuando el flujo no cambia (antes de entrar, mientras la espira está completamente dentro y después de salir), y con pulsos de entrada y salida de igual magnitud y signo opuesto. No es necesario calcular los instantes de transición en términos de $v$ y $l$ para obtener este puntaje.</criterio>
+      <puntaje>20</puntaje>
+      <criterio>Identifica correctamente la dirección de la velocidad de entrada y del campo magnético, y determina mediante el producto vectorial $\vec v\times\vec B$ la dirección que tendría la fuerza magnética para una carga positiva.</criterio>
     </item>
     <item id="2">
-      <puntaje>35</puntaje>
-      <criterio>Asigna correctamente los signos de la fem durante la entrada y la salida, habiendo declarado el sentido de la normal a la superficie: si declara una normal saliendo de la hoja, la fem inducida será positiva durante la entrada y negativa durante la salida, y si declara una normal entrando a la hoja, la fem inducida será negativa durante la entrada y positiva durante la salida.</criterio>
+      <puntaje>20</puntaje>
+      <criterio>Compara la dirección de la fuerza magnética inferida con el sentido de curvatura de las trayectorias y concluye, con una justificación coherente basada en la fuerza de Lorentz, que ambas partículas tienen carga negativa.</criterio>
     </item>
     <item id="3">
       <puntaje>15</puntaje>
-      <criterio>Identifica los tres instantes de transición y calcula correctamente, tomando $t=0$ cuando el lado derecho de la espira llega al borde de entrada, $t_1=l/v$, $t_2=2l/v$ y $t_3=3l/v$, asociados respectivamente a la entrada completa de la espira, el inicio de su salida y su salida completa.</criterio>
+      <criterio>Reconoce en la figura que la trayectoria de la partícula $b$ tiene mayor radio que la de la partícula $a$.</criterio>
     </item>
     <item id="4">
-      <puntaje>10</puntaje>
-      <criterio>Justifica el comportamiento de la fem mediante la ley de Faraday y el cambio de flujo magnético: explica que el área de la espira dentro del campo cambia a tasa constante durante la entrada y la salida, y permanece constante en los intervalos intermedios.</criterio>
+      <puntaje>25</puntaje>
+      <criterio>Explica que la fuerza magnética actúa como fuerza centrípeta y usa $|q|vB=mv^2/r$ o la relación equivalente $r=mv/(|q|B)$ para justificar que, al ser iguales la rapidez, la magnitud de la carga y el campo para ambas partículas, un radio mayor corresponde a una masa mayor.</criterio>
     </item>
     <item id="5">
-      <puntaje>5</puntaje>
-      <criterio>Expresa la magnitud de la fem o de la corriente inducida como $Blv$ o $Blv/R$, respectivamente, o mediante una expresión equivalente que incluya correctamente las magnitudes relevantes.</criterio>
+      <puntaje>20</puntaje>
+      <criterio>Responde explícitamente que la partícula $b$ tiene mayor masa que la partícula $a$, de acuerdo con la comparación de radios y con las condiciones del problema.</criterio>
     </item>
   </lista_criterios>
 </rubrica>
@@ -174,7 +174,7 @@ $$\boxed{m_b &gt; m_a \quad \text{(la partícula $b$ tiene mayor masa)}}$$
 <proceso_de_evaluacion>
 Al recibir la entrega del estudiante:
 1. Comprueba primero si la entrega contiene una imagen con una resolución manuscrita.
-2. Si la conclusión física sobre el sentido de la corriente inducida durante la entrada o la salida es incorrecta, la calificación debe ser Insuficiente, independientemente del puntaje obtenido según la rúbrica. Esta condición tiene prioridad sobre la conversión del puntaje a la escala de calificación y solo se aplica cuando corresponde calificar una imagen. Los errores u omisiones al calcular $t_1$, $t_2$ o $t_3$ no activan esta condición.
+2. Aplica las condiciones prioritarias de la rúbrica: asigna Insuficiente si la conclusión sobre el signo de las cargas o sobre cuál partícula tiene mayor masa es incorrecta, o si no responde explícitamente ambas partes del problema, independientemente del puntaje obtenido. Estas condiciones tienen prioridad sobre la conversión del puntaje a la escala de calificación y solo se aplican cuando corresponde calificar una imagen.
 3. Revisa minuciosamente el procedimiento y contrástalo con los principios físicos, la solución de referencia y cada criterio de la rúbrica antes de decidir la calificación.
 4. Califica cada criterio de la rúbrica por separado y suma los puntos obtenidos. La suma no puede superar los 100 puntos.
 5. Tolerancia de sintaxis: acepta redacciones o notaciones distintas si expresan correctamente el concepto físico.
