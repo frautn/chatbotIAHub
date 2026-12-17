@@ -89,7 +89,40 @@
 \end{center}
 
 
+\item \textbf{potencial-preg-001 :} Comparación de potencial eléctrico de dos cargas en dos posiciones. \par\medskip
 
+\begin{center}
+\begin{minipage}{0.60\linewidth}    
+\textbf{Pregunta:} Las partículas de la figura tiene cargas eléctricas $q_1 = Q$ y $q_2 = -Q$, siendo $Q>0$. El punto $a$ es el punto medio entre ambas cargas, y el punto $b$ se ubica a la misma distancia que $a$ de la partícula ubicada a la derecha. ¿En qué posición, $a$ o $b$, el potencial eléctrico es mayor?
+\begin{center}
+  \begin{tikzpicture}[scale=0.8]
+    %Axis
+    \draw[dotted] (-4,0) -- (4,0);
+    % \draw[-Latex] (0,-1) -- (0,5) node [left, pos=1.05] {$y$};
+    \fill [black](2.5,0) circle(3pt) node[above] {$q_2$};
+    \fill [black](-2.5,0) circle(3pt) node[above] {$q_1$};
+    \draw[dotted] (2.5,2.5) arc
+      [
+          start angle=90,
+          end angle=180,
+          x radius=2.5cm,
+          y radius =2.5cm
+      ] ;
+    \draw [black](2.5,2.5) circle(3pt) node[above] {$b$};
+    \draw [black](0,0) circle(3pt) node[below] {$a$};
+  \end{tikzpicture}
+\end{center}
+\end{minipage}
+\end{center}
+
+
+\item \textbf{potencial-preg-002:} Usar gradiente para decidir dirección del campo.\par\medskip
+
+\begin{center}
+\begin{minipage}{0.60\linewidth}    
+\textbf{Pregunta:} En cierta región del espacio, el potencial electrostático está dado por $V = A + Bx + Cy^3 + Dxy$, donde $A$, $B$, $C$ y $D$ son constantes positivas. ¿Es correcto el siguiente enunciado sobre el campo eléctrico en esa región? : $\vec{E}$ no tiene componente $z$.
+\end{minipage}
+\end{center}
 
 \item \textbf{calorimetria-002 :} Aceite y hielo, buscar masa del aceite. \par\medskip
 
@@ -283,6 +316,84 @@ calor específico del hielo $= 0,5\text{ kcal/kg}\,^{\circ}\text{C}$\textbf{)}
   \end{center}
 
 
+\item \textbf{termodinamica-preg-003:} Comparar eficiencias en dos Stirling, aumentando el volumen de expansión.\par\medskip
+
+  \begin{center}
+  \begin{minipage}{0.60\linewidth}
+  \textbf{Pregunta:} Las figuras muestran dos ciclos que consisten en dos procesos isotérmicos y dos procesos isocóricos. El fluido de trabajo es el mismo gas ideal en ambos ciclos. Los procesos isotérmicos suceden a las temperaturas $T_\text{c}$ y $T_\text{f}$. En el caso del ciclo $B$, el volumen de expansión es mayor que en el ciclo $A$. ¿Cuál ciclo tiene mayor eficiencia térmica?
+  \begin{center}
+    \begin{tikzpicture}[scale=1]
+      \begin{axis}[
+        name=firstaxis,
+        title={Ciclo A},
+        width=0.38\linewidth,
+        height=0.30\linewidth,
+        scale only axis,
+        axis x line=bottom,
+        axis y line=left,
+        xmin=1, xmax=6,
+        ymin=0, ymax=450, 
+        xlabel={volumen},
+        ylabel={presión},
+        xtick={2,4},
+        xticklabels={$V_1$,$V_2$},
+        ytick=\empty,
+        yticklabels={}
+        ];
+      \addplot [-latex, color=red,thick] [samples= 180, domain=2:3] {600/x};
+      \addplot [color=red, thick] [samples= 180, domain=3:4] {600/x};
+      \addplot [color=red, dashed] [samples= 180, domain=1.4:2] {600/x} node[pos=0.5, right] {$T_c$};
+      \addplot [color=red, dashed] [samples= 180, domain=4:6] {600/x};
+      \addplot [latex-, color=blue, thick] [samples= 180, domain=3:4] {300/x};
+      \addplot [color=blue, thick] [samples= 180, domain=2:3] {300/x};
+      \addplot [color=blue, dashed] [samples= 180, domain=0.7:2] {300/x} node[pos=0.6, right] {$T_f$};
+      \addplot [color=blue, dashed] [samples= 180, domain=4:6] {300/x};
+      \addplot[-latex, color = black, thick] coordinates {(2, 150) (2, 225)};
+      \addplot[color = black, thick] coordinates {(2, 225) (2, 300)};
+      \addplot[-latex, color = black, thick] coordinates {(4, 150) (4, 90)};
+      \addplot[color = black, thick] coordinates {(4, 90) (4, 75)};
+      \addplot[color = black, dashed] coordinates {(2, 0) (2, 150)};
+      \addplot[color = black, dashed] coordinates {(4, 0) (4, 75)};
+      \end{axis}
+
+      \begin{axis}[
+        at={(firstaxis.east)},
+        anchor=west,
+        xshift=1cm,
+        title={Ciclo B},
+        width=0.38\linewidth,
+        height=0.30\linewidth,
+        scale only axis,
+        axis x line=bottom,
+        axis y line=left,
+        xmin=1, xmax=6,
+        ymin=0, ymax=450, 
+        xlabel={volumen},
+        ylabel={presión},
+        xtick={2,4,5.5},
+        xticklabels={$V_1$,$V_2$,$V^{\prime}_2$},
+        ytick=\empty,
+        yticklabels={}
+        ];
+      \addplot [-latex, color=red,thick] [samples= 180, domain=2:3] {600/x};
+      \addplot [color=red, thick] [samples= 180, domain=3:5.5] {600/x};
+      \addplot [color=red, dashed] [samples= 180, domain=1.4:2] {600/x} node[pos=0.5, right] {$T_c$};
+      \addplot [color=red, dashed] [samples= 180, domain=5.5:6] {600/x};
+      \addplot [latex-, color=blue, thick] [samples= 180, domain=3:5.5] {300/x};
+      \addplot [color=blue, thick] [samples= 180, domain=2:3] {300/x};
+      \addplot [color=blue, dashed] [samples= 180, domain=0.7:2] {300/x} node[pos=0.6, right] {$T_f$};
+      \addplot [color=blue, dashed] [samples= 180, domain=5.5:6] {300/x};
+      \addplot[-latex, color = black, thick] coordinates {(2, 150) (2, 225)};
+      \addplot[color = black, thick] coordinates {(2, 225) (2, 300)};
+      \addplot[color = black, thick] coordinates {(5.5, 109) (5.5, 55)};
+      \addplot[color = black, dashed] coordinates {(2, 0) (2, 150)};
+      \addplot[color = black, dashed] coordinates {(5.5, 0) (5.5, 55)};
+      \end{axis}
+    \end{tikzpicture}
+  \end{center}
+  \end{minipage}
+  \end{center}
+
 \item \textbf{induccion-preg-001:} Se tira de una espira - determinar sentido de la corriente. \par\medskip
 
   \begin{center}
@@ -302,15 +413,80 @@ calor específico del hielo $= 0,5\text{ kcal/kg}\,^{\circ}\text{C}$\textbf{)}
           \draw [] (1.8,7) -- (1.8,0.5);
           \draw [] (2.2,7) -- (2.2,0.5);
           \draw [-{Stealth}, thick] (2,4)--(2,6) node[midway,left] {$i$};
-
           \draw [-{Stealth}, thick] (7.2,4)--(9,4) node[midway, above] {$F$};
-
           \draw [] (4,6) -- (7,6) -- (7,2) -- (4,2) -- cycle;
-
       \end{tikzpicture}
     \end{center}
   \end{minipage}
   \end{center}
+
+
+\item \textbf{induccion-preg-002:} Espira que entra a región con campo, graficar corriente inducida en función del tiempo. \par\medskip
+
+  \begin{center}
+  \begin{minipage}{0.60\linewidth}
+  \textbf{Pregunta:} La figura muestra una espira cuadrada, de lado $l$, con una resistencia eléctrica $R$, que se mueve con velocidad $v$ constante. En cierto instante ingresa en una región donde existe un campo magnético uniforme y constante en el tiempo, perpendicular a la superficie de la espira. Considere que la velocidad de la espira permanece constante mientras atraviesa la región de ancho $2l$. Realice un gráfico cualitativo de la corriente inducida en la espira en función del tiempo. Indique el sentido de la corriente (horario o antihorario mirando a la espira como se muestra en la figura).
+
+  \begin{center}
+  \begin{tikzpicture}[x=1cm,y=1cm, thick]
+  % Square loop
+  \draw[line width=1.2pt] (-3.6,-0.95) rectangle (-2.25,0.40);
+  % Motion arrow
+  \draw[-{Stealth[length=7pt,width=5pt]}, line width=1.1pt]
+    (-2.20,-0.28) -- (-1.4,-0.28) node[pos=0.5, above] {$v$};
+
+  % Dimension for the width of the region
+  \draw[line width=1.0pt] (0,1.85) -- (3.35,1.85);
+  \draw[line width=1.0pt] (0,1.75) -- (0,1.95);
+  \draw[line width=1.0pt] (3.35,1.75) -- (3.35,1.95);
+  \node at (1.675,2.12) {$2l$};
+
+  % Magnetic-field symbols (into the page)
+  \foreach \x in {0.55,1.675,2.80} {
+    \foreach \y in {1.08,0.23,-0.62,-1.47} {
+      % \node[circle,draw,inner sep=0.9pt,line width=1.0pt] at (\x,\y)
+      % {\scalebox{1.5}{$\otimes$}};
+      \node[] at (\x,\y) {\scalebox{1.5}{$\otimes$}};
+    }
+  }
+  % Region boundaries
+  \draw[dashed] (3.35,1.6) -- (3.35,-1.95);
+  \draw[dashed] (0,1.6) -- (0,-1.95);
+  \end{tikzpicture}
+  \end{center}
+  \end{minipage}
+  \end{center}
+
+
+\item \textbf{lorentz-preg-001:} Dos partículas con idéntica carga eléctrica ingresan con la misma velocidad a una región con campo magnético uniforme. \par\medskip
+
+\begin{center}
+\begin{minipage}{0.60\linewidth}
+\textbf{Pregunta:} Dos partículas con idéntica carga eléctrica ingresan con la misma velocidad a una región donde existe un campo magnético uniforme. En la figura se muestran las trayectorias de cada partícula ($a$ y $b$) con el campo ingresando perpendicular a la hoja. ¿Cuál es el signo de la carga de las partículas? ¿Cuál de las dos partículas tiene mayor masa?
+
+\begin{center}
+  \begin{tikzpicture}[scale=0.4]
+    \draw [-{Latex}] (-8,3.4) -- (-6.5,3.4);
+    \draw [] (-6.5,3.4) -- (-4,3.4) arc (90:7:5) node [left] {$a$};
+    \draw [] (-4,3.4) arc (90:27:8) node [right] {$b$};
+    \draw [] (-1.9,4.4) node[above right] {$\va*{B}$};
+    \filldraw [draw=black, fill=black!30] (-5,0.4) -- (-5,3.2) -- (-4.7,3.2) -- (-4.7,0.4) -- cycle;
+    \filldraw [draw=black, fill=black!30] (-5,3.6) -- (-5,6.4) -- (-4.7,6.4) -- (-4.7,3.6) -- cycle;
+    \def\a{-4};
+    \def\b{0.4};
+    \def\d{2};
+    \foreach \x in {0,...,4}
+    \foreach \y [count=\yi] in {0,...,3}
+    {
+      \draw [black!50] (\a+\d*\x-0.2828,\b+\d*\y-0.2828) -- (\a+\d*\x+0.2828,\b+\d*\y+0.2828);
+      \draw [black!50] (\a+\d*\x+0.2828,\b+\d*\y-0.2828) -- (\a+\d*\x-0.2828,\b+\d*\y+0.2828);
+      \draw [black!50] (\a+\d*\x,\b+\d*\y) circle (0.4);
+    }
+  \end{tikzpicture}
+\end{center}
+\end{minipage}
+\end{center}
+
 
 
 \end{itemize}
